@@ -18,20 +18,24 @@ Feature: E01 Manage Charging Network
 
   # Step task: Manage Charging Stations
 
+  # O01 Create Charging Station, O02 Read Charging Stations
   Scenario: Create and read Charging Stations
     Then there are 10 Charging Stations
     And the Charging Station "Graz" has the address "Hauptplatz 1, 8010 Graz"
 
+  # O03 Update Charging Station
   Scenario: Update a Charging Station
     When the Owner updates the Charging Station "Purkersdorf" to the name "Purkersdorf Center" and the address "Hauptplatz 3, 3002 Purkersdorf"
     Then the Charging Station "Purkersdorf Center" has the address "Hauptplatz 3, 3002 Purkersdorf"
 
+  # O04 Delete Charging Station
   Scenario: Delete a Charging Station
     When the Owner deletes the Charging Station "Innsbruck"
     Then there are 9 Charging Stations
 
   # Step task: Manage Charge Points
 
+  # O05 Update Charging Station with Charge Point
   Scenario: Add Charge Points to the Charging Stations
     When the Owner adds the following Charge Points:
       | station       | chargePoint | chargingMode |
@@ -81,6 +85,17 @@ Feature: E01 Manage Charging Network
       | Salzburg      | 3            |
       | Innsbruck     | 2            |
 
+  # O06 Set Charging Mode (AC / DC)
+  Scenario: Change the Charging Mode of a Charge Point
+    Given the Owner adds the following Charge Points:
+      | station | chargePoint | chargingMode |
+      | Linz    | LI-1        | AC           |
+      | Linz    | LI-2        | AC           |
+    When the Owner sets the Charging Mode of Charge Point "LI-1" at "Linz" to "DC"
+    Then the Charge Point "LI-1" at "Linz" has the Charging Mode "DC"
+    And the Charge Point "LI-2" at "Linz" has the Charging Mode "AC"
+
+  # O07 Set Operating Status
   Scenario: Set a Charge Point to Out of Order
     Given the Owner adds the following Charge Points:
       | station | chargePoint | chargingMode |
@@ -93,6 +108,7 @@ Feature: E01 Manage Charging Network
     Then the Charge Point "GR-3" at "Graz" is "OUT_OF_ORDER"
     And the Charge Point "GR-1" at "Graz" is "AVAILABLE"
 
+  # O08 Remove Charge Point
   Scenario: Remove a Charge Point
     Given the Owner adds the following Charge Points:
       | station     | chargePoint | chargingMode |
@@ -103,6 +119,7 @@ Feature: E01 Manage Charging Network
 
   # Step task: Set Station Prices
 
+  # O09 Set Energy Price AC and DC
   Scenario: Set Energy Prices in EUR per kWh
     When the Owner sets the following Energy Prices:
       | station       | AC   | DC   |
@@ -118,6 +135,7 @@ Feature: E01 Manage Charging Network
       | Innsbruck     | 0.43 | 0.63 |
     Then the Energy Prices of "Vienna Center" are 0.45 for AC and 0.65 for DC
 
+  # O10 Set Parking Price AC and DC
   Scenario: Set Parking Prices in EUR per minute
     When the Owner sets the following Parking Prices:
       | station       | AC   | DC   |

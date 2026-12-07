@@ -65,6 +65,16 @@ public class ChargingNetworkSteps {
         }
     }
 
+    @When("the Owner sets the Charging Mode of Charge Point {string} at {string} to {string}")
+    public void theOwnerSetsTheChargingMode(String chargePointId, String station, String chargingMode) {
+        network.getChargePoint(station, chargePointId).setChargingMode(chargingMode);
+    }
+
+    @Then("the Charge Point {string} at {string} has the Charging Mode {string}")
+    public void theChargePointHasTheChargingMode(String chargePointId, String station, String chargingMode) {
+        assertEquals(chargingMode, network.getChargePoint(station, chargePointId).getChargingMode());
+    }
+
     @When("the Owner sets the Charge Point {string} at {string} to {string}")
     public void theOwnerSetsTheChargePointTo(String chargePointId, String station, String status) {
         network.getChargePoint(station, chargePointId).setOperatingStatus(status);
